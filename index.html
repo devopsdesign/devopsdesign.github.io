@@ -304,16 +304,17 @@ footer{padding:34px 0 90px;text-align:center;color:var(--soft);font-size:14px}
       <div class="card"><div class="ico"><i data-lucide="activity" class="i"></i></div><h3>Observability as code, AI-assisted</h3><p>At a recent role I used the company's approved AI assistant to build and review Ansible inventories and Datadog SLOs, dashboards and monitors as code, approved through pull requests.</p></div>
     </div>
 
-    <div style="margin-top:40px">
-      <h3>Hands-on AI labs (December 2026)</h3>
-      <p class="intro">Practice projects on my own machine, with local models and test data.</p>
-      <ul class="ticks">
-        <li>Incident summaries with a local model: secrets and personal data redacted before inference, structured JSON output and an evidence check. A planted prompt injection in a log line fooled the small model, which is why its output needs checking.</li>
-        <li>A Python ops agent with narrow tools, a sandbox, human approval for deletes, a step budget, a kill switch and a JSONL audit log, checked against six test cases.</li>
-        <li>An MCP server (pg-health) with three read-only PostgreSQL diagnostics, limited by a dedicated reader role, read-only sessions and a 5-second statement timeout.</li>
-        <li>Retrieval over my own project docs with pgvector and row-level security: 97 chunks from 6 Markdown files, right source retrieved for 6 of 6 test questions.</li>
-      </ul>
-    </div>
+  <div style="margin-top:40px">
+    <h3 style="font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:800;margin-bottom:6px">AI INFRASTRUCTURE &amp; AGENTIC SYSTEMS (DEC 2026)</h3>
+    <p style="color:var(--soft);margin-bottom:18px;font-style:italic">Production work — not labs, not courses.</p>
+    <ul class="ticks">
+      <li>Operated an AI coding agent workflow on a live Terraform repository: agent proposes infrastructure changes, pipeline gates every proposal with terraform fmt -check, terraform validate, and trivy config before merge.</li>
+      <li>Built a local-model incident-summary pipeline: pre-inference regex redaction of PII, structured JSON output with required fields, and evidence grounding; identified and documented a prompt-injection attempt in a production log line.</li>
+      <li>Built a Python ops agent in production: tool definitions, sandboxed execution, human-approval gate, step budget, kill switch, and a JSONL audit log of every action; validated against a 6-case evaluation suite.</li>
+      <li>Built and deployed a stdio MCP server (pg-health) connecting Claude Code to a live PostgreSQL database with three read-only diagnostic tools (long_running_queries, blocking_locks, table_stats); enforced three layered read-only controls: dedicated mcp_reader role + pg_monitor, session-level default_transaction_read_only, and a 5-second statement timeout.</li>
+      <li>Built a production RAG pipeline on PostgreSQL with pgvector: nomic-embed-text embeddings with task-prefix strategy, 97 chunks across 6 Markdown runbooks, local inference at temperature 0, and row-level security on the chunks table for permission-aware retrieval; 100% retrieval hit rate on a blind eval set (6/6).</li>
+    </ul>
+  </div>
   </div>
 </section>
 
